@@ -108,3 +108,4 @@ Komunikácia bude realizovaná prostredníctvom HTTP požiadaviek a JSON údajov
 ## 11. Snímka obrazovky
 
 Sem bude vložená snímka obrazovky výsledného webového rozhrania.
+Dashboard development in progress.
