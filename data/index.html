@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Industrial IoT Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div>
+      <p class="eyebrow">PRIEMYSEL 4.0 · MONITORING</p>
+      <h1>Industrial IoT Dashboard</h1>
+      <p class="subtitle">Monitorovací a riadiaci systém výrobného zariadenia</p>
+    </div>
+    <div class="connection">
+      <span class="status-dot"></span>
+      <span id="connectionStatus">Zariadenie pripojené</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="section-heading">
+      <div>
+        <h2>Monitorovanie zariadenia</h2>
+        <p>Aktuálne hodnoty senzorov</p>
+      </div>
+      <span class="live-label">● LIVE SIMULÁCIA</span>
+    </section>
+
+    <section class="sensor-grid">
+      <article class="card sensor-card">
+        <span class="sensor-icon">🌡</span>
+        <p>Teplota</p>
+        <h3><span id="temperature">25.0</span> <small>°C</small></h3>
+        <div class="progress"><div id="temperatureBar" class="progress-fill orange"></div></div>
+      </article>
+
+      <article class="card sensor-card">
+        <span class="sensor-icon">◉</span>
+        <p>Tlak</p>
+        <h3><span id="pressure">5.2</span> <small>bar</small></h3>
+        <div class="progress"><div id="pressureBar" class="progress-fill green"></div></div>
+      </article>
+
+      <article class="card sensor-card">
+        <span class="sensor-icon">〰</span>
+        <p>Vibrácie</p>
+        <h3><span id="vibration">0.5</span> <small>mm/s</small></h3>
+        <div class="progress"><div id="vibrationBar" class="progress-fill green"></div></div>
+      </article>
+
+      <article class="card sensor-card">
+        <span class="sensor-icon">⚡</span>
+        <p>Spotreba energie</p>
+        <h3><span id="power">0.0</span> <small>kW</small></h3>
+        <div class="progress"><div id="powerBar" class="progress-fill orange"></div></div>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="card">
+        <h2>Ovládanie zariadenia</h2>
+        <div class="control-row">
+          <div>
+            <h3>Hlavný motor</h3>
+            <p id="motorStatus">Vypnutý</p>
+          </div>
+          <button id="motorButton" class="control-button">Zapnúť</button>
+        </div>
+        <div class="control-row">
+          <div>
+            <h3>Chladiaci systém</h3>
+            <p id="coolingStatus">Vypnutý</p>
+          </div>
+          <button id="coolingButton" class="control-button">Zapnúť</button>
+        </div>
+        <div class="speed-control">
+          <label for="speedSlider">Rýchlosť motora: <strong id="speedValue">50</strong>%</label>
+          <input id="speedSlider" type="range" min="0" max="100" value="50">
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>História teploty</h2>
+        <canvas id="temperatureChart" height="180"></canvas>
+      </article>
+    </section>
+
+    <section class="content-grid">
+      <article class="card">
+        <h2>Stav systému</h2>
+        <div id="alerts">Systém pracuje normálne.</div>
+        <p>Pripojenie: <strong id="deviceConnection">Online</strong></p>
+        <p>Stav: <strong id="systemStatus">Normálny</strong></p>
+        <p>Posledná aktualizácia: <strong id="lastUpdate">--:--:--</strong></p>
+      </article>
+
+      <article class="card">
+        <h2>JSON údaje zariadenia</h2>
+        <pre id="jsonOutput">{}</pre>
+      </article>
+    </section>
+  </main>
+
+  <footer>Industrial IoT Dashboard · Simulácia ESP8266</footer>
+  <script src="script.js"></script>
+</body>
+</html>

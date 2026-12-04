@@ -1,0 +1,13 @@
+{
+  "name": "industrial-iot-dashboard",
+  "version": "1.0.0",
+  "description": "Industrial IoT monitoring and control system using ESP8266 simulation",
+  "main": "data/script.js",
+  "scripts": {
+    "test": "node --test tests/tests.js",
+    "check": "node --check data/script.js && node --check tests/tests.js",
+    "run": "node server.js"
+  },
+  "author": "Your Name",
+  "license": "MIT"
+}
