@@ -1,13 +1,13 @@
 .PHONY: help run check test build clean
 
 help:
- @echo "Industrial IoT Dashboard"
- @echo "make help  - Show commands"
- @echo "make run   - Start local server"
- @echo "make check - Check JavaScript"
- @echo "make test  - Run automated tests"
- @echo "make build - Build project"
- @echo "make clean - Remove build files"
+	 @echo "Industrial IoT Dashboard"
+ 	@echo "make help  - Show available commands"
+ 	@echo "make run   - Start local web server"
+	 @echo "make check - Check JavaScript syntax"
+ 	@echo "make test  - Run automated tests"
+	 @echo "make build - Prepare deployment files"
+	 @echo "make clean - Remove generated files"
 
 run:
  python -m http.server 8000 --directory data
@@ -23,4 +23,3 @@ build: check test
 
 clean:
  node -e "require('node:fs').rmSync('dist',{recursive:true,force:true})"
- 
